@@ -1,0 +1,26 @@
+# Dataset locations and dataset-specific parameters.
+#
+# Paths are LOCAL and machine-specific -- this file is the single
+# place that changes between your laptop and Colab/Kaggle. Nothing
+# else in the codebase should reference a raw path string.
+
+chb_mit:
+  root_dir: "data/raw/chb-mit"      # download via: scripts/download_chb_mit.sh
+  bipolar_channels: null            # TODO Week 2: fill with the 16 standard bipolar montage channel names
+  source_sample_rate: 256           # native CHB-MIT rate; resampled to preprocessing.target_sample_rate
+  # patient-level split -- these lists are the split, no random shuffling of patients at train time
+  train_patients: ["chb01", "chb02", "chb03", "chb04", "chb05", "chb06", "chb07",
+                   "chb08", "chb09", "chb10", "chb11", "chb12", "chb13", "chb14",
+                   "chb15", "chb16", "chb17", "chb18", "chb19"]
+  val_patients:   ["chb20", "chb21"]
+  test_patients:  ["chb22", "chb23"]   # held out ONLY for in-distribution sanity check, not the main claim
+
+siena:
+  root_dir: "data/raw/siena"        # download via: scripts/download_siena.sh
+  bipolar_channels: null            # TODO Week 2: map Siena's montage onto the same channel set as CHB-MIT
+  source_sample_rate: 512           # native Siena rate; resampled to preprocessing.target_sample_rate
+  # ALL Siena patients are external validation only -- never used in
+  # training or model selection at any point, by design (that's what
+  # makes this an external validation, not a second internal split)
+  external_validation_patients: ["PN00", "PN01", "PN03", "PN05", "PN06", "PN07",
+                                 "PN09", "PN10", "PN11", "PN12", "PN13", "PN14", "PN16", "PN17"]

@@ -1,0 +1,28 @@
+# Model definitions. checkpoint_path values are placeholders until
+# Week 4's download step fills them in -- left explicit (not silently
+# defaulted) so a missing checkpoint fails loudly, not silently.
+
+biot:
+  wrapper: silent_failures.models.backbones.BIOTWrapper
+  embedding_dim: 256                       # per official BIOT repo; confirm on integration
+  checkpoint_path: "checkpoints/biot/biot_pretrained.pt"   # TODO Week 4: download official checkpoint
+  frozen: true
+
+labram:
+  wrapper: silent_failures.models.backbones.LaBraMWrapper
+  embedding_dim: 200                       # per official LaBraM repo; confirm on integration
+  checkpoint_path: "checkpoints/labram/labram_base.pt"     # TODO Week 4: download official checkpoint
+  frozen: true
+
+eegnet_baseline:
+  wrapper: silent_failures.models.backbones.EEGNetBaseline
+  frozen: false        # trained from scratch -- the no-pretraining control
+  dropout_rate: 0.5
+  kernel_length: 64
+
+linear_head:
+  optimizer: adam
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  max_epochs: 50
+  early_stopping_patience: 5

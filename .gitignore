@@ -1,0 +1,28 @@
+# Data and checkpoints are large and/or license-restricted — never committed,
+# always fetched via scripts/download_*.sh
+data/
+checkpoints/
+
+# Results are regenerable from configs — the repo ships the CODE that
+# produces them, not a snapshot of numbers that can silently drift out
+# of sync with the code that made them. Final tables/figures for the
+# paper are the one exception, kept under results/paper_final/ (see README).
+results/*
+!results/paper_final/
+!results/.gitkeep
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
+*.pt
+*.pth

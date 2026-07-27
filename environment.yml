@@ -1,0 +1,31 @@
+# Reproduce with: conda env create -f environment.yml
+# Then:           conda activate silent-failures-eeg
+#                 pip install -e ".[models,dev]"
+#
+# Split rationale: conda handles the compiled scientific stack
+# (numpy/scipy/mne need system-level deps that are painful via pip
+# alone on some platforms, including Apple Silicon); torch is left to
+# pip below since the correct build (CPU / CUDA / MPS) depends on
+# where this is run (Mac M2 locally vs. Colab/Kaggle T4 for training).
+name: silent-failures-eeg
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=1.26.*
+  - scipy=1.11.*
+  - scikit-learn=1.3.*
+  - pyyaml=6.0.*
+  - matplotlib=3.8.*
+  - pandas=2.1.*
+  - pip
+  - pip:
+      - mne==1.6.*
+      - pytest==7.4.*
+      - pytest-cov==4.1.*
+      - black==23.*
+      - ruff==0.1.*
+      # torch: on Mac M2 for local dev, pip installs the MPS-enabled
+      # build automatically; on Colab/Kaggle, the preinstalled CUDA
+      # build is already present and this line is a no-op upgrade check.
+      - torch==2.1.*
