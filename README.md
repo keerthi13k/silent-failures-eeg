@@ -3,7 +3,7 @@
 ![CI](https://github.com/<YOUR_USERNAME>/silent-failures-eeg/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
-**Status: Week 1 of 11 — repo scaffolding, core statistical methods, and CI in place. Data/model integration begins Week 2.**
+**Status: Week 2 of 11 — annotation parsing and montage alignment implemented and tested; the mne EDF-reading step is the one remaining piece, wired for Week 2 once data is downloaded (see `docs/verification_needed.md`).**
 
 ## What this project asks
 
@@ -24,22 +24,27 @@ Almost every EEG foundation model paper reports strong results on tasks like mot
 
 ```
 src/silent_failures/
-├── data/            # windowing/labeling (tested, implemented) + dataset loaders (Week 2)
+├── data/
+│   ├── windowing.py         # implemented + tested
+│   ├── chb_mit_parser.py    # implemented + tested (high confidence — documented format)
+│   ├── siena_parser.py      # implemented + tested on ASSUMED format — verify against real files, see docs/verification_needed.md
+│   ├── montage.py           # bipolar montage alignment — implemented + tested
+│   └── datasets.py          # wires the above together; only the mne EDF read itself remains
 ├── models/          # BIOT/LaBraM/EEGNet wrappers (interfaces now, implementation Week 4)
 ├── diagnostics/      # MMD domain-gap estimator — implemented and tested
 ├── correction/       # CORAL alignment — implemented and tested
 └── eval/             # metrics, bootstrap CIs, significance testing — implemented and tested
 
 configs/              # every hyperparameter and path lives here, not in code
-tests/                # pytest suite — currently 26 tests, all passing
+tests/                # pytest suite — 45 tests, all passing
 scripts/              # data download scripts (CHB-MIT, Siena — both public, no registration needed)
-docs/                 # design log, related work audit, reproducibility checklist
+docs/                 # design log, related work audit, verification checklist
 ```
 
 ## Reproduce
 
 ```bash
-git clone https://github.com/<keerthi13k>/silent-failures-eeg.git
+git clone https://github.com/<YOUR_USERNAME>/silent-failures-eeg.git
 cd silent-failures-eeg
 conda env create -f environment.yml
 conda activate silent-failures-eeg
@@ -57,9 +62,9 @@ python scripts/run_experiment.py --config configs/experiments/h1_h2_audit.yaml
 ## Current test status
 
 ```
-26 passed in <1s
+45 passed
 ```
-covering the MMD diagnostic, CORAL correction, evaluation metrics, significance testing, and windowing/labeling logic — all runnable today, independent of the (not-yet-integrated) foundation model checkpoints.
+covering the MMD diagnostic, CORAL correction, evaluation metrics, significance testing, windowing/labeling, CHB-MIT/Siena annotation parsing, and montage alignment — all runnable today, independent of the actual downloaded EEG files or foundation model checkpoints. See [`docs/verification_needed.md`](docs/verification_needed.md) before trusting the Siena parser on real data.
 
 ## Data and model provenance
 

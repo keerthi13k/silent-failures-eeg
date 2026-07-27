@@ -1,0 +1,9 @@
+# Verification Needed Before Trusting Results on Real Data
+
+Honest tracking of every assumption made without live access to the actual dataset files during the design/scaffolding phase. Check each of these off explicitly in Week 2 — don't let a wrong assumption propagate silently into results.
+
+- [ ] **Siena seizure-list format** (`data/siena_parser.py`): written from memory of the documented format, not validated against a real downloaded `Seizures-list-PNxx.txt` file. Download one, run it through `parse_siena_seizure_list`, and manually check the output against the raw file. If field names or time separators differ, fix the regex here — do not proceed on unverified output.
+- [ ] **CHB-MIT summary format** (`data/chb_mit_parser.py`): higher confidence — this format is well-documented and consistent — but still spot-check 2-3 real `chbXX-summary.txt` files against parser output before trusting it across all 23 patients.
+- [ ] **Siena channel names**: `configs/data.yaml`'s Siena `bipolar_channels` list currently assumes full overlap with CHB-MIT's montage after `monopolar_to_bipolar()` conversion. Confirm Siena's actual electrode names (case, naming convention) and run `montage.get_common_channels()` on the real lists — don't assume all 18 pairs survive.
+- [ ] **CHB-MIT native channel naming**: confirm CHB-MIT's EDF channel names match `STANDARD_BIPOLAR_PAIRS` exactly (e.g. "FP1-F7" vs "Fp1-F7" vs other capitalization) — the parser is case-insensitive, but silent mismatches (e.g. a typo'd electrode name) would silently drop a channel rather than error.
+- [ ] **BIOT / LaBraM expected input format**: embedding_dim, expected sample rate, and expected montage in `configs/models.yaml` are placeholders pending Week 4's checkpoint integration — confirm against each model's official repo before assuming this project's 200 Hz / 18-channel preprocessing matches what they were pretrained on.

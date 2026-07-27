@@ -6,7 +6,10 @@
 
 chb_mit:
   root_dir: "data/raw/chb-mit"      # download via: scripts/download_chb_mit.sh
-  bipolar_channels: null            # TODO Week 2: fill with the 16 standard bipolar montage channel names
+  # standard double-banana bipolar montage — see src/silent_failures/data/montage.py
+  bipolar_channels: ["FP1-F7", "F7-T7", "T7-P7", "P7-O1", "FP1-F3", "F3-C3", "C3-P3", "P3-O1",
+                     "FP2-F4", "F4-C4", "C4-P4", "P4-O2", "FP2-F8", "F8-T8", "T8-P8", "P8-O2",
+                     "FZ-CZ", "CZ-PZ"]
   source_sample_rate: 256           # native CHB-MIT rate; resampled to preprocessing.target_sample_rate
   # patient-level split -- these lists are the split, no random shuffling of patients at train time
   train_patients: ["chb01", "chb02", "chb03", "chb04", "chb05", "chb06", "chb07",
@@ -17,7 +20,13 @@ chb_mit:
 
 siena:
   root_dir: "data/raw/siena"        # download via: scripts/download_siena.sh
-  bipolar_channels: null            # TODO Week 2: map Siena's montage onto the same channel set as CHB-MIT
+  # target montage after monopolar_to_bipolar() conversion (see montage.py);
+  # narrow this to the actual intersection with CHB-MIT via get_common_channels()
+  # once real Siena channel names are confirmed in Week 2 — do not assume
+  # full overlap with CHB-MIT's list above without checking.
+  bipolar_channels: ["FP1-F7", "F7-T7", "T7-P7", "P7-O1", "FP1-F3", "F3-C3", "C3-P3", "P3-O1",
+                     "FP2-F4", "F4-C4", "C4-P4", "P4-O2", "FP2-F8", "F8-T8", "T8-P8", "P8-O2",
+                     "FZ-CZ", "CZ-PZ"]
   source_sample_rate: 512           # native Siena rate; resampled to preprocessing.target_sample_rate
   # ALL Siena patients are external validation only -- never used in
   # training or model selection at any point, by design (that's what
