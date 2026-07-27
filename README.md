@@ -39,7 +39,7 @@ docs/                 # design log, related work audit, reproducibility checklis
 ## Reproduce
 
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/silent-failures-eeg.git
+git clone https://github.com/<keerthi13k>/silent-failures-eeg.git
 cd silent-failures-eeg
 conda env create -f environment.yml
 conda activate silent-failures-eeg
